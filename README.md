@@ -145,6 +145,13 @@ python scripts/run_s3.py --mode smoke
 See each script's `--help` and `configs/s1.py` / `configs/s2.py` /
 `configs/s3.py` for the production hyperparameters and data requirements.
 
+## Running on AMD ROCm (MI300X)
+
+OpenPHOTON runs on AMD ROCm **with no code changes** — the S3 smoke passes and
+checkpoint resume is bit-identical on a MI300X. There are a few ROCm-specific
+setup gotchas (the right torch wheel for gfx942, cold-start autotuning, and why
+`pip install -e .` can clobber your ROCm torch). See **[docs/ROCM.md](docs/ROCM.md)**.
+
 ## Credits
 
 - PHOTON: Ichikawa et al., ["PHOTON"](https://arxiv.org/abs/2512.20687),
