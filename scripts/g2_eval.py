@@ -27,6 +27,7 @@ import torch.nn.functional as F
 
 REPO_ROOT = os.path.join(os.path.dirname(__file__), "..")
 sys.path.insert(0, REPO_ROOT)
+from photon.pretrained import MODEL_ID, MODEL_REVISION, load_tokenizer
 
 # Held-out neutral English (not a training-shard artifact) -- same probe
 # text as the original throwaway eval this script commits/formalizes.
@@ -48,8 +49,7 @@ HELD_OUT_TEXT = (
 
 
 def _held_out_ids(device: str) -> torch.LongTensor:
-    from transformers import AutoTokenizer
-    tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-0.6B")
+    tok = load_tokenizer()
     ids = tok(HELD_OUT_TEXT, return_tensors="pt")["input_ids"]
     L = (ids.shape[1] // 4) * 4  # PHOTON needs seq_len divisible by C1*C2=4
     return ids[:, :L].to(device)
@@ -66,7 +66,7 @@ def ppl_and_next_tok_acc(logits: torch.Tensor, ids: torch.LongTensor) -> tuple[f
 def eval_teacher(ids: torch.LongTensor, device: str) -> dict:
     from transformers import AutoModelForCausalLM
     teacher = AutoModelForCausalLM.from_pretrained(
-        "Qwen/Qwen3-0.6B", dtype=torch.float32).to(device).eval()
+        MODEL_ID, revision=MODEL_REVISION, dtype=torch.float32).to(device).eval()
     with torch.no_grad():
         ppl, acc = ppl_and_next_tok_acc(teacher(ids).logits, ids)
     del teacher

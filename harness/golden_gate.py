@@ -27,7 +27,7 @@ from photon.config import PhotonConfig
 from photon.surgery import load_photon_qwen3
 
 REF = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
-    os.path.dirname(__file__), "..", "_ref", "qwen3_0.6b_ref.npz"
+    os.path.dirname(__file__), "..", "_ref", "qwen3_0.6b_base_ref.npz"
 )
 CASES = ["p0", "p1", "p2", "batch"]
 

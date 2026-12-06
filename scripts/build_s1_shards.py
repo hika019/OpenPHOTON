@@ -30,12 +30,11 @@ import os
 import random
 import sys
 
-from transformers import AutoTokenizer
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from photon.pretrained import load_tokenizer
 from data import shard_format, tokenize_shard  # noqa: E402
 
-TOKENIZER_ID = "Qwen/Qwen3-0.6B"
 SEQ_LEN = 2048
 TOKENS_PER_SHARD = 250_000_000  # ~1GB/shard at uint32 (slide 31)
 
@@ -60,7 +59,7 @@ def source_stream(ds_id, cfg, split, field):
 
 
 def build(total_tokens: int, out_dir: str, seed: int = 1234):
-    tok = AutoTokenizer.from_pretrained(TOKENIZER_ID)
+    tok = load_tokenizer()
     budgets = {k: int(total_tokens * w) for k, _, _, _, _, w in SOURCES}
     weights = {k: w for k, _, _, _, _, w in SOURCES}
     counts = {k: 0 for k in budgets}

@@ -28,7 +28,7 @@ import pytest
 import torch
 
 REPO_ROOT = os.path.join(os.path.dirname(__file__), "..")
-REF_PATH = os.path.join(REPO_ROOT, "_ref", "qwen3_0.6b_ref.npz")
+REF_PATH = os.path.join(REPO_ROOT, "_ref", "qwen3_0.6b_base_ref.npz")
 
 sys.path.insert(0, REPO_ROOT)
 

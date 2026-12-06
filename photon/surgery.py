@@ -15,14 +15,15 @@ from transformers import AutoModelForCausalLM
 from .config import PhotonConfig
 from .model import PhotonQwen3ForCausalLM
 
-MODEL_ID = "Qwen/Qwen3-0.6B"
+from .pretrained import MODEL_ID, MODEL_REVISION
 
 
 def load_stock_qwen3(model_id: str = MODEL_ID, dtype: torch.dtype = torch.float32):
     """fp32/CPU/eager -- deterministic, no fused kernels, so results are
     directly comparable to the golden-test reference captures."""
     model = AutoModelForCausalLM.from_pretrained(
-        model_id, dtype=dtype, attn_implementation="eager"
+        model_id, dtype=dtype, attn_implementation="eager",
+        revision=MODEL_REVISION if model_id == MODEL_ID else None,
     )
     model.eval()
     return model

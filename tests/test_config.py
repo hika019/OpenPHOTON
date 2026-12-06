@@ -20,7 +20,7 @@ from transformers.models.qwen3.modeling_qwen3 import (
     Qwen3RotaryEmbedding,
 )
 
-MODEL_ID = "Qwen/Qwen3-0.6B"
+from photon.pretrained import MODEL_ID, MODEL_REVISION
 
 
 def test_transformers_version_pinned_and_printed():
@@ -54,7 +54,7 @@ def test_rotary_embedding_forward_signature():
 
 
 def test_qwen3_0_6b_config_matches_slide_4():
-    cfg = AutoConfig.from_pretrained(MODEL_ID)
+    cfg = AutoConfig.from_pretrained(MODEL_ID, revision=MODEL_REVISION)
     assert cfg.hidden_size == 1024
     assert cfg.num_hidden_layers == 28
     assert cfg.num_attention_heads == 16
@@ -70,7 +70,7 @@ def test_qwen3_0_6b_config_matches_slide_4():
 
 
 def test_qk_norm_is_rmsnorm_on_head_dim():
-    cfg = AutoConfig.from_pretrained(MODEL_ID)
+    cfg = AutoConfig.from_pretrained(MODEL_ID, revision=MODEL_REVISION)
     layer = Qwen3DecoderLayer(cfg, layer_idx=0)
     assert isinstance(layer.self_attn.q_norm, Qwen3RMSNorm)
     assert isinstance(layer.self_attn.k_norm, Qwen3RMSNorm)

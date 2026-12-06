@@ -39,7 +39,7 @@ starts capturing post-norm can't pass unnoticed.
 import torch
 from transformers import AutoModelForCausalLM
 
-MODEL_ID = "Qwen/Qwen3-0.6B"
+from photon.pretrained import MODEL_ID, MODEL_REVISION
 
 # zero-indexed decoder-layer indices whose OUTPUT equals Qwen3's
 # hs[7]/hs[14]/hs[21]/hs[28] (hs[0] is the embedding output; hs[i] for
@@ -60,7 +60,7 @@ class TeacherHiddenExtractor:
     def __init__(self, model_id: str = MODEL_ID, dtype: torch.dtype = torch.bfloat16,
                  device: str | torch.device = "cuda", attn_implementation: str | None = None,
                  verify_h28_convention: bool = True):
-        kwargs = dict(dtype=dtype)
+        kwargs = dict(dtype=dtype, revision=MODEL_REVISION if model_id == MODEL_ID else None)
         if attn_implementation is not None:
             kwargs["attn_implementation"] = attn_implementation
         self.model = AutoModelForCausalLM.from_pretrained(model_id, **kwargs).to(device)

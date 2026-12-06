@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from typing import Optional, Union
 
 import torch
-from transformers import AutoTokenizer, PreTrainedTokenizerBase
+from transformers import PreTrainedTokenizerBase
 
 from checkpoint import ckpt
 from configs.s3 import S3Config
@@ -25,7 +25,7 @@ from inference.recgen import kv_footprint as _recgen_kv_footprint
 from inference.recgen import recgen_generate
 from photon.config import PhotonConfig
 from photon.model import PhotonQwen3ForCausalLM
-from photon.surgery import MODEL_ID as _MODEL_ID
+from photon.pretrained import load_tokenizer
 from photon.surgery import load_photon_qwen3
 
 __all__ = ["load_openphoton", "generate", "kv_footprint", "OpenPhoton"]
@@ -121,7 +121,7 @@ def load_openphoton(source: str, device: str = "cpu",
     model = model.to(device=device)
     model.eval()
 
-    tokenizer = AutoTokenizer.from_pretrained(_MODEL_ID)
+    tokenizer = load_tokenizer()
     return OpenPhoton(model=model, tokenizer=tokenizer, cfg=cfg, _stock=stock)
 
 
@@ -131,7 +131,7 @@ def _resolve(bundle_or_model):
     which this project never modifies, is loaded on demand)."""
     if isinstance(bundle_or_model, OpenPhoton):
         return bundle_or_model.model, bundle_or_model.tokenizer
-    tokenizer = AutoTokenizer.from_pretrained(_MODEL_ID)
+    tokenizer = load_tokenizer()
     return bundle_or_model, tokenizer
 
 

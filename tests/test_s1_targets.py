@@ -134,7 +134,7 @@ def test_bypass_degenerate_group_reproduces_teacher_next_stage_at_init():
     photon, stock = load_photon_qwen3(cfg)
     del stock
 
-    teacher = TeacherHiddenExtractor(model_id="Qwen/Qwen3-0.6B", dtype=torch.float32,
+    teacher = TeacherHiddenExtractor(dtype=torch.float32,
                                       device="cpu", attn_implementation="eager")
     input_ids = torch.tensor([[1, 2, 3, 4, 5, 6, 7, 8]], dtype=torch.long)
     with torch.no_grad():

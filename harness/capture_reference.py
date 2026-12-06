@@ -23,9 +23,10 @@ import sys
 
 import numpy as np
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from transformers import AutoModelForCausalLM
 
-MODEL_ID = "Qwen/Qwen3-0.6B"
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from photon.pretrained import MODEL_ID, MODEL_REVISION, load_tokenizer
 PROMPTS = {
     "p0": "The capital of France is",
     "p1": ("In the year 1969, the first humans landed on the surface of the "
@@ -37,7 +38,7 @@ PROMPTS = {
 }
 BATCH_PAIR = ("p1", "p2")
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(
-    os.path.dirname(__file__), "..", "_ref", "qwen3_0.6b_ref.npz"
+    os.path.dirname(__file__), "..", "_ref", "qwen3_0.6b_base_ref.npz"
 )
 
 
@@ -59,10 +60,10 @@ def main():
     print("model:", MODEL_ID)
 
     torch.manual_seed(0)
-    tok = AutoTokenizer.from_pretrained(MODEL_ID)
+    tok = load_tokenizer()
 
     model = AutoModelForCausalLM.from_pretrained(
-        MODEL_ID, dtype=torch.float32, attn_implementation="eager"
+        MODEL_ID, revision=MODEL_REVISION, dtype=torch.float32, attn_implementation="eager"
     )
     model.eval()
     print("model class:", model.__class__.__name__)
