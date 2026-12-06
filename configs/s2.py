@@ -26,6 +26,7 @@ class S2Config:
     # rather than a single `alpha`; alpha_A + alpha_B ~= 0.3 (plan's alpha).
     alpha_A: float = 0.15
     alpha_B: float = 0.15
+    rec_in_chunk_space: bool = False
 
     # --- data (plan P3: REUSE the S1 shards verbatim, no new tokenization) ---
     seq_len: int = 2048

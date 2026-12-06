@@ -62,7 +62,8 @@ def forward_kl(student_logits: torch.Tensor, teacher_logits: torch.Tensor,
 def l_s3(student_logits: torch.Tensor, teacher_logits: torch.Tensor,
          mid: dict, chunk2, gold_ids: torch.Tensor,
          kd_temperature: float = 1.0, ce_weight: float = 0.0,
-         rec_weight: float = 0.1) -> tuple[torch.Tensor, dict]:
+         rec_weight: float = 0.1, *,
+         rec_in_chunk_space: bool = False) -> tuple[torch.Tensor, dict]:
     """student_logits: `[B, T, V]` from `photon(input_ids, ...)` (grad-carrying).
     teacher_logits: `[B, T, V]` from `harness.teacher.logits(input_ids)` (detached).
     mid: the intermediates dict from the SAME composed forward (needs h1_hat/h2).
@@ -85,9 +86,18 @@ def l_s3(student_logits: torch.Tensor, teacher_logits: torch.Tensor,
         ce = student_logits.new_zeros(())
 
     # RecGen fixed-point anchor -- verbatim rec_B form from s2_loss.
+    rec_target = mid["a2" if rec_in_chunk_space else "h2"]
     cos_B = F.cosine_similarity(chunk2(mid["h1_hat"]).float(),
-                                mid["h2"].detach().float(), dim=-1)
+                                rec_target.detach().float(), dim=-1)
     rec_B = (1.0 - cos_B).mean()
 
     total = kd + ce_weight * ce + rec_weight * rec_B
     return total, {"kd": kd, "ce": ce, "rec_B": rec_B}
+
+
+def paper_reconstruction_loss(mid: dict) -> torch.Tensor:
+    """Per-position cosine distance at the token and bottleneck levels."""
+    return sum(
+        (1.0 - F.cosine_similarity(mid[recon].float(), mid[target].float(), dim=-1)).mean()
+        for recon, target in (("h0_hat", "h0"), ("h1_hat", "h1"))
+    )

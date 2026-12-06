@@ -141,6 +141,12 @@ class TeacherHiddenExtractor:
         out = self.model(input_ids=input_ids, use_cache=False)
         return out.logits.detach()
 
+    def logits_and_h28(self, input_ids: torch.LongTensor) -> tuple[torch.Tensor, torch.Tensor]:
+        """Reuse one frozen Teacher forward for logit and pre-norm hidden KD."""
+        self._captured.clear()
+        logits = self.logits(input_ids)
+        return logits, self._captured["H28"]
+
     def remove_hooks(self) -> None:
         for h in self._hooks:
             h.remove()

@@ -60,6 +60,11 @@ class S3Config:
     # consistent once the hidden states are freed. Do NOT drop to 0 unless you
     # have decided to abandon RecGen KV reduction.
 
+    rec_in_chunk_space: bool = False
+    paper_rec_weight: float = 0.0
+    hidden_weight: float = 0.0
+    random_init: bool = False
+
     # --- data (REUSE the S1/S2 shards -- the KD targets are the teacher's
     # logits ON these tokens, which the student has never had distilled into
     # it, so reuse is a valid fresh signal; no re-tokenization) ---

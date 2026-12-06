@@ -17,7 +17,13 @@ from scripts.phase0_wikitext import DATASET_REVISION, UPSTREAM_SHA, evaluate
 from train import s2_step, s3_step, train_s1
 
 STAGES = {"s1": (S1Config, train_s1), "s2": (S2Config, s2_step), "s3": (S3Config, s3_step)}
-RECIPES = {"A": ("s1", "s2", "s3"), "C": ("s3",)}
+RECIPES = {
+    "A": ("s1", "s2", "s3"),
+    "B": ("s1", "s2", "s3"),
+    "C": ("s3",),
+    "D": ("s3",),
+    "E": ("s3",),
+}
 
 
 def validation_batches(path):
@@ -56,6 +62,14 @@ def run(args, record):
             cfg.init_from = str(checkpoint) if checkpoint is not None else None
         if args.recipe == "C":
             cfg.rec_weight = 0.0
+        if args.recipe == "B" and stage != "s1":
+            cfg.rec_in_chunk_space = True
+        if args.recipe in ("D", "E"):
+            cfg.ce_weight = 0.1
+            cfg.rec_weight = 0.0
+            cfg.paper_rec_weight = 0.1
+            cfg.hidden_weight = 0.1
+            cfg.random_init = args.recipe == "E"
         state, optimizer = trainer.build_state(cfg)
         if position is not None:
             state.loader = ShardStreamLoader(cfg.shard_dir, cfg.micro_batch_size, *position)

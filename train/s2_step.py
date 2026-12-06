@@ -122,7 +122,8 @@ def train_step(state: TrainerState) -> dict:
 
     state.optimizer.zero_grad(set_to_none=True)
     _, mid = photon(input_ids, return_intermediates=True)
-    total, parts = l_s2(mid, H28, photon.chunk2, alpha_A=cfg.alpha_A, alpha_B=cfg.alpha_B)
+    total, parts = l_s2(mid, H28, photon.chunk2, alpha_A=cfg.alpha_A, alpha_B=cfg.alpha_B,
+                        rec_in_chunk_space=cfg.rec_in_chunk_space)
     total.backward()
 
     trainable_params = [p for p in photon.parameters() if p.requires_grad]

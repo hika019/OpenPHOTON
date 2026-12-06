@@ -71,7 +71,8 @@ DEFAULT_ALPHA_B = 0.15
 
 
 def l_s2(mid: dict, H28: torch.Tensor, chunk2, alpha_A: float = DEFAULT_ALPHA_A,
-         alpha_B: float = DEFAULT_ALPHA_B) -> tuple[torch.Tensor, dict]:
+         alpha_B: float = DEFAULT_ALPHA_B, *,
+         rec_in_chunk_space: bool = False) -> tuple[torch.Tensor, dict]:
     """mid: the dict returned by `photon(input_ids, return_intermediates=True)`
     (must contain h0_hat/h1/h2/h1_hat). H28: the frozen teacher's pre-norm
     layers[27] output on the SAME input_ids, `[B, T, d]`, detached.
@@ -84,7 +85,6 @@ def l_s2(mid: dict, H28: torch.Tensor, chunk2, alpha_A: float = DEFAULT_ALPHA_A,
     """
     h0_hat = mid["h0_hat"]
     h1 = mid["h1"]
-    h2 = mid["h2"]
     h1_hat = mid["h1_hat"]
 
     final = relative_mse(h0_hat, H28)
@@ -93,7 +93,8 @@ def l_s2(mid: dict, H28: torch.Tensor, chunk2, alpha_A: float = DEFAULT_ALPHA_A,
     rec_A = (1.0 - cos_A).mean()
 
     chunk2_h1_hat = chunk2(h1_hat)
-    cos_B = F.cosine_similarity(chunk2_h1_hat.float(), h2.detach().float(), dim=-1)
+    rec_target = mid["a2" if rec_in_chunk_space else "h2"]
+    cos_B = F.cosine_similarity(chunk2_h1_hat.float(), rec_target.detach().float(), dim=-1)
     rec_B = (1.0 - cos_B).mean()
 
     total = final + alpha_A * rec_A + alpha_B * rec_B
