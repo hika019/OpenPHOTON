@@ -39,6 +39,17 @@ def test_generate_produces_valid_tokens_and_length(photon_real):
     assert bool((out >= 0).all()) and int(out.max()) < photon_real.embed_tokens.weight.shape[0]
 
 
+@torch.no_grad()
+def test_prefill_keeps_observed_encoder_stream(photon_real):
+    ids = torch.arange(16).view(1, -1)
+    _, mid = photon_real(ids, return_intermediates=True)
+    children, inputs, encoded = recgen._prefill(photon_real, ids)
+    torch.testing.assert_close(torch.cat(children, dim=1), mid["h1_hat"])
+    torch.testing.assert_close(inputs, photon_real.chunk2(mid["h1"]))
+    torch.testing.assert_close(encoded, mid["h2"])
+    assert not torch.allclose(inputs, photon_real.chunk2(mid["h1_hat"]))
+
+
 def test_greedy_is_deterministic(photon_real):
     torch.manual_seed(0)
     ids = torch.randint(0, 1000, (1, 8))

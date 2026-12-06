@@ -30,10 +30,9 @@ Local decoders: reset RoPE (0..R+C-1) + local causal mask, IDENTICAL to
 training. enc2 (the streaming stream) uses absolute positions over its own
 short sequence, never reset.
 
-Exactness (Theorem A.6): RecGen == the non-recursive HierGen iff h1_hat == h1
-(Def A.4 recursive consistency = what L_rec/rec_A trains). A trained-but-
-imperfect model has h1_hat != h1, so RecGen output diverges from an exact
-decode by exactly the reconstruction error -- `recgen_fidelity()` measures it.
+Theorem A.6 gives bottleneck consistency as a sufficient condition for
+equal top-level updates. The decoder's autoregressive latent inputs also
+need to align with the forward pass for equivalent token conditionals.
 Do NOT expect recgen_generate to equal model.forward on a real checkpoint;
 the VERIFIABLE gate is `verify_dec1_plumbing` (the bottom-level windowed
 decode reproduces model.forward when fed model.forward's own h1_hat), which
@@ -144,31 +143,25 @@ def verify_dec1_plumbing(model, ids, atol=1e-4, rtol=1e-4):
 @torch.no_grad()
 def _prefill(model, prompt_ids):
     """Bootstrap RecGen state from the prompt via the full (encoder-using)
-    forward: all level-1 reconstructions h1_hat, the level-2 input stream
-    a_stream = chunk2(h1_hat), and its enc2 output h2_stream. enc1/chunk1
-    run HERE only. Requires len(prompt) % (C1*C2) == 0."""
+    forward. Preserve the encoder inputs and outputs for the observed
+    prompt, as in §2.3.3. Only newly decoded meta-contexts use the decoder's
+    reconstructions as inputs to chunk2. Requires len(prompt) % (C1*C2) == 0."""
     C1, C2 = model.cfg.C1, model.cfg.C2
     assert prompt_ids.shape[1] % (C1 * C2) == 0, "prompt length must be a multiple of C1*C2"
     _, mid = model(prompt_ids, return_intermediates=True)
     h1_hat = mid["h1_hat"]                                  # [1, M1, d]
-    a_stream = model.chunk2(h1_hat)                        # [1, M2, d]
-    h2_stream = _enc_stage(model, model.enc2, a_stream)
     h1_list = [h1_hat[:, i:i + 1, :] for i in range(h1_hat.shape[1])]
-    return h1_list, a_stream, h2_stream
+    return h1_list, mid["a2"], mid["h2"]
 
 
-@torch.no_grad()
-def recgen_generate(model, prompt_ids, max_new_tokens=40, temperature=0.0,
-                    top_k=0, eos_id=None):
-    """Autoregressive RecGen generation. enc1 is never run after prefill;
-    level-1 latents are produced lazily one meta-context at a time (dec2),
-    and the bottom level is a continuous next-token loop. Returns the full
-    id sequence [1, P + n_new]."""
-    C1, C2, d, R2 = model.cfg.C1, model.cfg.C2, model.d, model.cfg.R2
-    device = prompt_ids.device
+def recgen_prefill(model, prompt_ids):
+    """Return a next-token scorer for successive extensions of one prompt.
+
+    Call the scorer in inference mode with the original prompt and then
+    with prefixes extended by one observed or generated token each time.
+    """
+    C1, d, R2 = model.cfg.C1, model.d, model.cfg.R2
     h1_list, a_stream, h2_stream = _prefill(model, prompt_ids)
-    ids = prompt_ids
-    sk = dict(temperature=temperature, top_k=top_k)
 
     def ensure_h1(idx):
         """Lazily decode meta-contexts (dec2 + stream refresh) until h1_list
@@ -182,8 +175,7 @@ def recgen_generate(model, prompt_ids, max_new_tokens=40, temperature=0.0,
             a_stream = torch.cat([a_stream, a_new], dim=1)
             h2_stream = _enc_stage(model, model.enc2, a_stream)
 
-    n_new = 0
-    while n_new < max_new_tokens:
+    def next_logits(ids):
         n = ids.shape[1] - 1                # last placed token; its logits -> token n+1
         g = n // C1
         if g == 0:
@@ -191,10 +183,22 @@ def recgen_generate(model, prompt_ids, max_new_tokens=40, temperature=0.0,
         else:
             ensure_h1(g - 1)
             brief_src = h1_list[g - 1]
-        logits = _h0_hat_at(model, ids, n, brief_src)
+        return _h0_hat_at(model, ids, n, brief_src)
+
+    return next_logits
+
+
+@torch.no_grad()
+def recgen_generate(model, prompt_ids, max_new_tokens=40, temperature=0.0,
+                    top_k=0, eos_id=None):
+    """Return the full prompt and generated token sequence [1, P + n_new]."""
+    next_logits = recgen_prefill(model, prompt_ids)
+    ids = prompt_ids
+    sk = dict(temperature=temperature, top_k=top_k)
+    for _ in range(max_new_tokens):
+        logits = next_logits(ids)
         tok = _sample(logits, **sk)
-        ids = torch.cat([ids, torch.tensor([[tok]], device=device)], dim=1)
-        n_new += 1
+        ids = torch.cat([ids, torch.tensor([[tok]], device=ids.device)], dim=1)
         if eos_id is not None and tok == eos_id:
             break
     return ids

@@ -88,11 +88,11 @@ class PhotonQwen3ForCausalLM(nn.Module):
         h1 = self._run_stage(self.enc1, h1, mask1, pos1)
 
         # --- enc2: chunk2, then full causal over the further-shrunk seq ---
-        h2 = self.chunk2(h1)                                    # [B, T/(C1*C2), d]
-        M2 = h2.shape[1]
+        a2 = self.chunk2(h1)                                    # [B, T/(C1*C2), d]
+        M2 = a2.shape[1]
         pos2 = rope.absolute_position_ids(M2, B, device=device)
-        mask2 = masks.full_causal_mask(M2, dtype=h2.dtype, device=device)
-        h2 = self._run_stage(self.enc2, h2, mask2, pos2)
+        mask2 = masks.full_causal_mask(M2, dtype=a2.dtype, device=device)
+        h2 = self._run_stage(self.enc2, a2, mask2, pos2)
 
         # --- dec2: briefing from h2 (linkage 3), children = h1 (linkage 4) ---
         u2 = self.conv2(reshape.shift(h2, self.z0_dec2, bypass=cfg.bypass))
@@ -140,6 +140,6 @@ class PhotonQwen3ForCausalLM(nn.Module):
         logits = self.lm_head(self.norm(h0_hat))
 
         if return_intermediates:
-            return logits, dict(h0=h0, h1=h1, h2=h2, z_dec2_input=z,
+            return logits, dict(h0=h0, h1=h1, a2=a2, h2=h2, z_dec2_input=z,
                                  h1_hat=h1_hat, h0_hat=h0_hat)
         return logits
