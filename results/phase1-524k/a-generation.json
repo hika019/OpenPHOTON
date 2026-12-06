@@ -1,0 +1,333 @@
+{
+  "prompt_ids": [
+    284,
+    13222,
+    50319,
+    9015,
+    5612,
+    355,
+    284,
+    4710,
+    13222,
+    50319,
+    9015,
+    5612,
+    355,
+    1154,
+    3881,
+    438,
+    279,
+    7513,
+    79715,
+    476,
+    4185,
+    79715,
+    1154,
+    374,
+    264,
+    9419,
+    315,
+    56490,
+    291,
+    79715,
+    504,
+    279
+  ],
+  "prompt": " = Homarus gammarus = \n\n Homarus gammarus , known as the European lobster or common lobster , is a species of clawed lobster from the",
+  "fixed_trajectory": [
+    {
+      "offset": 0,
+      "hiergen_nll": 9.227397918701172,
+      "recgen_nll": 9.246694564819336,
+      "kl_hiergen_to_recgen": 0.0005872529000043869,
+      "top1_agreement": true
+    },
+    {
+      "offset": 1,
+      "hiergen_nll": 8.651693344116211,
+      "recgen_nll": 8.613465309143066,
+      "kl_hiergen_to_recgen": 0.0008584796451032162,
+      "top1_agreement": true
+    },
+    {
+      "offset": 2,
+      "hiergen_nll": 9.873997688293457,
+      "recgen_nll": 9.871825218200684,
+      "kl_hiergen_to_recgen": 0.0009588506072759628,
+      "top1_agreement": true
+    },
+    {
+      "offset": 3,
+      "hiergen_nll": 3.0242578983306885,
+      "recgen_nll": 2.7466394901275635,
+      "kl_hiergen_to_recgen": 0.34395256638526917,
+      "top1_agreement": true
+    },
+    {
+      "offset": 4,
+      "hiergen_nll": 10.045417785644531,
+      "recgen_nll": 12.062041282653809,
+      "kl_hiergen_to_recgen": 0.17652267217636108,
+      "top1_agreement": true
+    },
+    {
+      "offset": 5,
+      "hiergen_nll": 7.84803581237793,
+      "recgen_nll": 10.057832717895508,
+      "kl_hiergen_to_recgen": 0.202002614736557,
+      "top1_agreement": true
+    },
+    {
+      "offset": 6,
+      "hiergen_nll": 3.8896255493164062,
+      "recgen_nll": 3.5891692638397217,
+      "kl_hiergen_to_recgen": 0.2235124409198761,
+      "top1_agreement": true
+    },
+    {
+      "offset": 7,
+      "hiergen_nll": 8.783937454223633,
+      "recgen_nll": 8.801587104797363,
+      "kl_hiergen_to_recgen": 0.8002362251281738,
+      "top1_agreement": true
+    },
+    {
+      "offset": 8,
+      "hiergen_nll": 3.8454692363739014,
+      "recgen_nll": 2.5981035232543945,
+      "kl_hiergen_to_recgen": 0.45228153467178345,
+      "top1_agreement": false
+    },
+    {
+      "offset": 9,
+      "hiergen_nll": 0.7445985674858093,
+      "recgen_nll": 0.7996278405189514,
+      "kl_hiergen_to_recgen": 0.39320990443229675,
+      "top1_agreement": true
+    },
+    {
+      "offset": 10,
+      "hiergen_nll": 7.969028472900391,
+      "recgen_nll": 6.853724956512451,
+      "kl_hiergen_to_recgen": 0.9493293762207031,
+      "top1_agreement": true
+    },
+    {
+      "offset": 11,
+      "hiergen_nll": 8.079840660095215,
+      "recgen_nll": 11.94564437866211,
+      "kl_hiergen_to_recgen": 1.0953147411346436,
+      "top1_agreement": false
+    },
+    {
+      "offset": 12,
+      "hiergen_nll": 3.5699422359466553,
+      "recgen_nll": 3.774199962615967,
+      "kl_hiergen_to_recgen": 1.2105088233947754,
+      "top1_agreement": false
+    },
+    {
+      "offset": 13,
+      "hiergen_nll": 3.3366856575012207,
+      "recgen_nll": 4.350938320159912,
+      "kl_hiergen_to_recgen": 0.41188177466392517,
+      "top1_agreement": false
+    },
+    {
+      "offset": 14,
+      "hiergen_nll": 2.9154279232025146,
+      "recgen_nll": 4.161007881164551,
+      "kl_hiergen_to_recgen": 0.6691204309463501,
+      "top1_agreement": false
+    },
+    {
+      "offset": 15,
+      "hiergen_nll": 8.248908996582031,
+      "recgen_nll": 8.725489616394043,
+      "kl_hiergen_to_recgen": 0.7688940763473511,
+      "top1_agreement": true
+    },
+    {
+      "offset": 16,
+      "hiergen_nll": 9.137746810913086,
+      "recgen_nll": 9.288089752197266,
+      "kl_hiergen_to_recgen": 0.7403355836868286,
+      "top1_agreement": true
+    },
+    {
+      "offset": 17,
+      "hiergen_nll": 4.78231143951416,
+      "recgen_nll": 4.8237385749816895,
+      "kl_hiergen_to_recgen": 0.9137374758720398,
+      "top1_agreement": false
+    },
+    {
+      "offset": 18,
+      "hiergen_nll": 1.745498776435852,
+      "recgen_nll": 1.8138055801391602,
+      "kl_hiergen_to_recgen": 0.6425856947898865,
+      "top1_agreement": true
+    },
+    {
+      "offset": 19,
+      "hiergen_nll": 6.812832832336426,
+      "recgen_nll": 7.920285224914551,
+      "kl_hiergen_to_recgen": 1.5661492347717285,
+      "top1_agreement": false
+    },
+    {
+      "offset": 20,
+      "hiergen_nll": 7.77058219909668,
+      "recgen_nll": 3.658600091934204,
+      "kl_hiergen_to_recgen": 1.6998543739318848,
+      "top1_agreement": false
+    },
+    {
+      "offset": 21,
+      "hiergen_nll": 3.4992637634277344,
+      "recgen_nll": 4.881946563720703,
+      "kl_hiergen_to_recgen": 1.6705760955810547,
+      "top1_agreement": false
+    },
+    {
+      "offset": 22,
+      "hiergen_nll": 6.856173515319824,
+      "recgen_nll": 8.827384948730469,
+      "kl_hiergen_to_recgen": 1.1774226427078247,
+      "top1_agreement": true
+    },
+    {
+      "offset": 23,
+      "hiergen_nll": 5.036610126495361,
+      "recgen_nll": 9.059317588806152,
+      "kl_hiergen_to_recgen": 3.7094244956970215,
+      "top1_agreement": false
+    },
+    {
+      "offset": 24,
+      "hiergen_nll": 11.788745880126953,
+      "recgen_nll": 16.013694763183594,
+      "kl_hiergen_to_recgen": 1.8051745891571045,
+      "top1_agreement": false
+    },
+    {
+      "offset": 25,
+      "hiergen_nll": 5.234582901000977,
+      "recgen_nll": 5.823099613189697,
+      "kl_hiergen_to_recgen": 2.191068649291992,
+      "top1_agreement": false
+    },
+    {
+      "offset": 26,
+      "hiergen_nll": 2.9783904552459717,
+      "recgen_nll": 2.5769824981689453,
+      "kl_hiergen_to_recgen": 1.3452590703964233,
+      "top1_agreement": false
+    },
+    {
+      "offset": 27,
+      "hiergen_nll": 3.674307346343994,
+      "recgen_nll": 3.9220073223114014,
+      "kl_hiergen_to_recgen": 1.3545128107070923,
+      "top1_agreement": true
+    },
+    {
+      "offset": 28,
+      "hiergen_nll": 6.7704668045043945,
+      "recgen_nll": 7.825427532196045,
+      "kl_hiergen_to_recgen": 1.8716508150100708,
+      "top1_agreement": false
+    },
+    {
+      "offset": 29,
+      "hiergen_nll": 8.792924880981445,
+      "recgen_nll": 11.925503730773926,
+      "kl_hiergen_to_recgen": 2.096137523651123,
+      "top1_agreement": false
+    },
+    {
+      "offset": 30,
+      "hiergen_nll": 4.462873935699463,
+      "recgen_nll": 4.94492244720459,
+      "kl_hiergen_to_recgen": 1.6122994422912598,
+      "top1_agreement": false
+    },
+    {
+      "offset": 31,
+      "hiergen_nll": 2.9884562492370605,
+      "recgen_nll": 5.427314281463623,
+      "kl_hiergen_to_recgen": 2.867277145385742,
+      "top1_agreement": false
+    }
+  ],
+  "hiergen_greedy_ids": [
+    220,
+    16,
+    24,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15
+  ],
+  "recgen_greedy_ids": [
+    220,
+    16,
+    24,
+    1154,
+    279,
+    220,
+    16,
+    569,
+    12,
+    31,
+    323,
+    279,
+    220,
+    16,
+    15,
+    569,
+    12,
+    31,
+    323,
+    279,
+    2114,
+    504,
+    279,
+    6957,
+    6441,
+    6441,
+    6441,
+    6441,
+    6441,
+    6441,
+    6441,
+    6441
+  ],
+  "hiergen_greedy": " 1900000000000000000000000000000",
+  "recgen_greedy": " 19 , the 1 @-@ and the 10 @-@ and the home from the raceinyinyinyinyinyinyinyiny"
+}

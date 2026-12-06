@@ -66,7 +66,8 @@ def l_s3(student_logits: torch.Tensor, teacher_logits: torch.Tensor,
          rec_in_chunk_space: bool = False) -> tuple[torch.Tensor, dict]:
     """student_logits: `[B, T, V]` from `photon(input_ids, ...)` (grad-carrying).
     teacher_logits: `[B, T, V]` from `harness.teacher.logits(input_ids)` (detached).
-    mid: the intermediates dict from the SAME composed forward (needs h1_hat/h2).
+    mid: the intermediates dict from the SAME composed forward. The anchor
+    compares chunk2(h1_hat) against h2 by default, or a2 with rec_in_chunk_space.
     chunk2: `photon.chunk2` (the live module, so `chunk2(h1_hat)` stays in graph).
     gold_ids: the input token ids `[B, T]` (used ONLY by the optional CE term).
 

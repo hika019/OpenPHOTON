@@ -76,6 +76,7 @@ def l_s2(mid: dict, H28: torch.Tensor, chunk2, alpha_A: float = DEFAULT_ALPHA_A,
     """mid: the dict returned by `photon(input_ids, return_intermediates=True)`
     (must contain h0_hat/h1/h2/h1_hat). H28: the frozen teacher's pre-norm
     layers[27] output on the SAME input_ids, `[B, T, d]`, detached.
+    With rec_in_chunk_space, compare against the pre-Encoder state a2.
     chunk2: `photon.chunk2` (the live module -- called here, not precomputed,
     so `chunk2(h1_hat)` stays in h1_hat's autograd graph).
 

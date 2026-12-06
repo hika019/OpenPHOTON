@@ -5,9 +5,9 @@ hidden-matching composed loss.
 
 Per step: ONE composed student forward (`photon(input_ids,
 return_intermediates=True)` -- logits AND the intermediates rec_B needs) ->
-the frozen teacher's next-token LOGITS on the same input_ids (NOT its
-hidden states -- S3 doesn't use H28 at all) -> `l_s3` -> one
+the frozen teacher's next-token logits on the same input_ids -> `l_s3` -> one
 `loss.backward()` -> one global `clip_grad_value_` -> one optimizer step.
+The optional combined objective also uses the teacher's pre-norm H28.
 
 Two distinct checkpoint load paths, same as S2 (do not conflate):
   - `build_state(cfg)` seeds STUDENT WEIGHTS ONLY from `cfg.init_from` (the
